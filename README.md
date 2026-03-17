@@ -1,10 +1,7 @@
-
-```markdown
 # vBank - Microservices Banking Platform
 
 A modern, event-driven microservices-based banking platform built with TypeScript, Express, and Docker.
-vBank provides secure user authentication, account management, and transaction processing with
-real-time event streaming through Kafka.
+vBank provides secure user authentication, account management, and transaction processing with real-time event streaming through Kafka.
 
 ## 🏗️ Architecture
 
@@ -12,52 +9,53 @@ vBank is built as a monorepo with a microservices architecture:
 
 ```mermaid
 flowchart TD
-    A[API Gateway<br/>Express :3000]
+    A[API Gateway<br/>Express 3000]
 
     A --> B[Auth Service]
     A --> C[Account Service]
     A --> D[Transaction Service]
     A --> E[Mock Central Bank Service]
 
-    B --> K[Kafka (Events)]
+    B --> K[Kafka - Events]
     C --> K
     D --> K
 
-    K --> DB[Postgres]
-    K --> R[Redis]
+    K --> DB[(Postgres)]
+    K --> R[(Redis)]
     K --> UI[Kafka UI]
+```
 
 ### Services
 
-- **API Gateway** - Entry point for all client requests, routing and authentication
-- **Auth Service** - User registration, authentication, and JWT token management
-- **Account Service** - Account creation, management, and account listing
-- **Transaction Service** - Money transfers between accounts
-- **Mock Central Bank Service** - Simulates external central bank interactions
+* **API Gateway** - Entry point for all client requests, routing and authentication
+* **Auth Service** - User registration, authentication, and JWT token management
+* **Account Service** - Account creation, management, and account listing
+* **Transaction Service** - Money transfers between accounts
+* **Mock Central Bank Service** - Simulates external central bank interactions
 
 ### Infrastructure
 
-- **PostgreSQL** - Primary data store for all services
-- **Redis** - Session management and caching
-- **Kafka** - Event streaming for asynchronous communication between services
-- **Kafka UI** - Web interface for monitoring Kafka topics and messages
+* **PostgreSQL** - Primary data store for all services
+* **Redis** - Session management and caching
+* **Kafka** - Event streaming for asynchronous communication between services
+* **Kafka UI** - Web interface for monitoring Kafka topics and messages
 
 ## 📦 Packages
 
 Shared packages available in the monorepo:
 
-- **@vbank/constants** - Shared constants and enums
-- **@vbank/kafka-client** - Kafka producer and consumer utilities
-- **@vbank/logger** - Centralized logging utility
-- **@vbank/redis-client** - Redis client configuration and utilities
+* **@vbank/constants** - Shared constants and enums
+* **@vbank/kafka-client** - Kafka producer and consumer utilities
+* **@vbank/logger** - Centralized logging utility
+* **@vbank/redis-client** - Redis client configuration and utilities
 
 ## 🚀 Quick Start
 
 ### Prerequisites
 
-- Docker and Docker Compose
-- Node.js 16+ (for local development)
-- npm or yarn
+* Docker and Docker Compose
+* Node.js 16+ (for local development)
+* npm or yarn
 
 ### Running with Docker Compose
 
@@ -68,15 +66,16 @@ Shared packages available in the monorepo:
    ```
 
    This will start:
-   - PostgreSQL (port 5432)
-   - Redis (port 6379)
-   - Kafka (port 9094)
-   - Kafka UI (port 8080)
-   - API Gateway (port 3000)
-   - Auth Service (port 3001)
-   - Account Service (port 3002)
-   - Transaction Service (port 3003)
-   - Mock Central Bank Service
+
+   * PostgreSQL (port 5432)
+   * Redis (port 6379)
+   * Kafka (port 9094)
+   * Kafka UI (port 8080)
+   * API Gateway (port 3000)
+   * Auth Service (port 3001)
+   * Account Service (port 3002)
+   * Transaction Service (port 3003)
+   * Mock Central Bank Service
 
 2. **Initialize Kafka topics:**
 
@@ -141,55 +140,55 @@ npm test
 
 ### Authentication Service (Port 3001)
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/v1/auth/register` | Register new user |
-| POST | `/api/v1/auth/login` | User login with JWT |
-| POST | `/api/v1/auth/logout` | User logout |
+| Method | Endpoint                | Description         |
+| ------ | ----------------------- | ------------------- |
+| POST   | `/api/v1/auth/register` | Register new user   |
+| POST   | `/api/v1/auth/login`    | User login with JWT |
+| POST   | `/api/v1/auth/logout`   | User logout         |
 
 ### Account Service (Port 3002)
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/v1/accounts` | List user accounts |
-| POST | `/api/v1/accounts` | Create new account |
-| GET | `/api/v1/accounts/:id` | Get account details |
-| DELETE | `/api/v1/accounts/:id` | Delete account |
+| Method | Endpoint               | Description         |
+| ------ | ---------------------- | ------------------- |
+| GET    | `/api/v1/accounts`     | List user accounts  |
+| POST   | `/api/v1/accounts`     | Create new account  |
+| GET    | `/api/v1/accounts/:id` | Get account details |
+| DELETE | `/api/v1/accounts/:id` | Delete account      |
 
 ### Transaction Service (Port 3003)
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/v1/transactions` | Create transaction |
-| GET | `/api/v1/transactions` | List transactions |
+| Method | Endpoint               | Description        |
+| ------ | ---------------------- | ------------------ |
+| POST   | `/api/v1/transactions` | Create transaction |
+| GET    | `/api/v1/transactions` | List transactions  |
 
 ## 🔄 Event-Driven Architecture
 
 Services communicate asynchronously through Kafka:
 
-- **user.registered** - Emitted when user registers
-- **account.created** - Emitted when account is created
-- **transaction.initiated** - Emitted when transaction starts
-- **transaction.completed** - Emitted when transaction completes
+* **user.registered**
+* **account.created**
+* **transaction.initiated**
+* **transaction.completed**
 
 ## 📋 Project Structure
 
 ```
 vBank/
 ├── services/
-│   ├── api-gateway/          # API Gateway service
-│   ├── auth-service/         # Authentication service
-│   ├── account-service/      # Account management service
-│   ├── transaction-service/  # Transaction processing service
-│   └── mock-central-bank-service/  # Mock external bank
+│   ├── api-gateway/
+│   ├── auth-service/
+│   ├── account-service/
+│   ├── transaction-service/
+│   └── mock-central-bank-service/
 ├── packages/
-│   ├── constants/            # Shared constants
-│   ├── kafka-client/         # Kafka utilities
-│   ├── logger/               # Logging utilities
-│   └── redis-client/         # Redis utilities
-├── e2e-tests/               # End-to-end tests
-├── docker-compose.yml       # Service orchestration
-└── README.md               # This file
+│   ├── constants/
+│   ├── kafka-client/
+│   ├── logger/
+│   └── redis-client/
+├── e2e-tests/
+├── docker-compose.yml
+└── README.md
 ```
 
 ## 🛠️ Development Scripts
@@ -197,31 +196,31 @@ vBank/
 Each service includes standard npm scripts:
 
 ```bash
-npm run start      # Run service in production mode
-npm run dev        # Run with hot reload (ts-node-dev)
-npm run build      # Compile TypeScript
-npm run lint       # Lint and fix code
-npm run format     # Format with Prettier
-npm run test       # Run tests
+npm run start
+npm run dev
+npm run build
+npm run lint
+npm run format
+npm run test
 ```
 
 ## 🔐 Security
 
-- JWT-based authentication for secure API access
-- Password hashing with bcryptjs
-- Redis-based session management
-- Environment variable configuration for sensitive data
-- Input validation with Zod schema validation
+* JWT-based authentication for secure API access
+* Password hashing with bcryptjs
+* Redis-based session management
+* Environment variable configuration for sensitive data
+* Input validation with Zod schema validation
 
 ## 📝 Configuration
 
 Each service uses `.env` files for configuration:
 
-- Database connection strings
-- Redis credentials
-- Kafka broker addresses
-- JWT secrets
-- Service ports
+* Database connection strings
+* Redis credentials
+* Kafka broker addresses
+* JWT secrets
+* Service ports
 
 Example `.env` structure:
 
@@ -238,38 +237,27 @@ NODE_ENV=production
 
 ### Kafka UI
 
-Access Kafka UI at `http://localhost:8080` to:
-- Monitor topics and partitions
-- View messages in real-time
-- Check consumer groups
+http://localhost:8080
 
 ### Redis
 
-Access Redis at `localhost:6379` with password authentication for:
-- Session inspection
-- Cache monitoring
-- Data management
+localhost:6379
 
 ### PostgreSQL
 
-Connect to PostgreSQL at `localhost:5432`:
 ```bash
 psql -h localhost -U admin -d vbank
 ```
 
 ## 📚 Technologies
 
-- **Runtime**: Node.js
-- **Language**: TypeScript
-- **Web Framework**: Express.js
-- **ORM**: TypeORM
-- **Message Queue**: Kafka (KafkaJS)
-- **Caching**: Redis
-- **Database**: PostgreSQL
-- **Validation**: Zod
-- **Testing**: Jest
-- **Containerization**: Docker
-- **Orchestration**: Docker Compose
-
-
-
+* Node.js
+* TypeScript
+* Express.js
+* TypeORM
+* Kafka (KafkaJS)
+* Redis
+* PostgreSQL
+* Zod
+* Jest
+* Docker
