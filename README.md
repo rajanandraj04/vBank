@@ -10,43 +10,22 @@ real-time event streaming through Kafka.
 
 vBank is built as a monorepo with a microservices architecture:
 
-```
+```mermaid
+flowchart TD
+    A[API Gateway<br/>Express :3000]
 
+    A --> B[Auth Service]
+    A --> C[Account Service]
+    A --> D[Transaction Service]
+    A --> E[Mock Central Bank Service]
 
+    B --> K[Kafka (Events)]
+    C --> K
+    D --> K
 
-┌─────────────────┐
-│   API Gateway   │ (Port 3000)
-│    Express      │
-└────────┬────────┘
-         │
-    ┌────┴────┬──────────────┬──────────────┐
-    │          │              │              │
-┌───▼──┐  ┌───▼──┐      ┌────▼─┐      ┌────▼──────┐
-│Auth  │  │Account│      │Trans-│      │Mock Central│
-│Service│  │Service│      │action│      │Bank Service│
-│      │  │      │      │Service│      │            │
-└───┬──┘  └───┬──┘      └────┬─┘      └────────────┘
-    │          │              │
-    └──────────┼──────────────┘
-               │
-        ┌──────▼──────┐
-        │   Kafka     │
-        │  (Events)   │
-        └─────────────┘
-               │
-    ┌──────────┼──────────┐
-    │          │          │
-┌───▼──┐  ┌───▼──┐  ┌────▼──┐
-│ Postgres │ Redis │  │Kafka-UI│
-└─────────┘ └──────┘  └────────┘
-
-
-
-
-
-
-
-```
+    K --> DB[Postgres]
+    K --> R[Redis]
+    K --> UI[Kafka UI]
 
 ### Services
 
